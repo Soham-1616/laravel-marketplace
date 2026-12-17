@@ -39,4 +39,13 @@ class ListingImage extends Model
     {
         return $this->belongsTo(Listing::class);
     }
+
+    public function getUrlAttribute(): string
+    {
+        if (is_link(public_path('storage')) && file_exists(public_path('storage/' . $this->image_path))) {
+            return asset('storage/' . $this->image_path);
+        }
+
+        return route('media.show', ['path' => $this->image_path]);
+    }
 }
